@@ -1,160 +1,388 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Finished Tools</title>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Finished Tools</title>
+    <meta name="description" content="A small portfolio of finished, shipped tools." />
+    <style>
+      :root {
+        --bg: #0b0c0f;
+        --panel: #11131a;
+        --panel2: #0f1117;
+        --text: #eef0f6;
+        --muted: #a7adbf;
+        --line: rgba(255,255,255,0.08);
+        --accent: #8bd3ff;
+        --good: #9effc2;
+        --warn: #ffd38b;
+        --shadow: 0 10px 30px rgba(0,0,0,0.35);
+        --radius: 16px;
+      }
 
-  <style>
-    :root {
-      --text: #111;
-      --muted: #666;
-      --bg: #fff;
-      --accent: #000;
-    }
+      @media (prefers-color-scheme: light) {
+        :root {
+          --bg: #f7f8fb;
+          --panel: #ffffff;
+          --panel2: #fbfbfe;
+          --text: #101223;
+          --muted: #5b6175;
+          --line: rgba(16,18,35,0.10);
+          --accent: #0b6bcb;
+          --good: #0f8a41;
+          --warn: #b25a00;
+          --shadow: 0 10px 30px rgba(16,18,35,0.08);
+        }
+      }
 
-    * {
-      box-sizing: border-box;
-    }
+      * { box-sizing: border-box; }
+      html, body { height: 100%; }
+      body {
+        margin: 0;
+        font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+        background: radial-gradient(1200px 800px at 20% 0%, rgba(139,211,255,0.14), transparent 55%),
+                    radial-gradient(900px 700px at 80% 10%, rgba(158,255,194,0.10), transparent 55%),
+                    var(--bg);
+        color: var(--text);
+      }
 
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: system-ui, -apple-system, BlinkMacSystemFont,
-                   "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      line-height: 1.55;
-    }
+      a { color: inherit; text-decoration: none; }
+      a:hover { text-decoration: none; }
 
-    main {
-      max-width: 720px;
-      padding: 64px 24px 96px;
-      margin: 0 auto;
-    }
+      .wrap {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 28px 18px 56px;
+      }
 
-    header {
-      margin-bottom: 48px;
-    }
+      header {
+        display: grid;
+        gap: 10px;
+        padding: 22px 0 18px;
+      }
 
-    .site-name {
-      font-size: 14px;
-      color: var(--muted);
-      margin-bottom: 16px;
-    }
+      .title {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
 
-    h1 {
-      font-size: 40px;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      margin: 0 0 16px;
-    }
+      h1 {
+        margin: 0;
+        font-size: 28px;
+        letter-spacing: -0.02em;
+      }
 
-    .subhead {
-      font-size: 18px;
-      color: var(--muted);
-      max-width: 38em;
-    }
+      .sub {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.5;
+        max-width: 72ch;
+      }
 
-    section {
-      margin-top: 72px;
-    }
+      .bar {
+        margin-top: 12px;
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+      }
 
-    .tool {
-      margin-bottom: 56px;
-    }
+      .search {
+        flex: 1;
+        min-width: 220px;
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        background: rgba(255,255,255,0.04);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 10px 12px;
+      }
+      @media (prefers-color-scheme: light) {
+        .search { background: rgba(16,18,35,0.03); }
+      }
 
-    .tool a {
-      color: var(--text);
-      text-decoration: none;
-    }
+      .search input {
+        width: 100%;
+        border: 0;
+        outline: none;
+        background: transparent;
+        color: var(--text);
+        font-size: 14px;
+      }
+      .search input::placeholder { color: var(--muted); }
 
-    .tool a:hover {
-      text-decoration: underline;
-    }
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 12px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        color: var(--muted);
+        font-size: 13px;
+        background: rgba(255,255,255,0.03);
+      }
+      @media (prefers-color-scheme: light) {
+        .pill { background: rgba(16,18,35,0.02); }
+      }
 
-    .tool h2 {
-      font-size: 22px;
-      font-weight: 600;
-      margin: 0 0 8px;
-    }
+      .grid {
+        margin-top: 18px;
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        gap: 14px;
+      }
 
-    .tool p {
-      margin: 0 0 8px;
-      color: var(--muted);
-      max-width: 36em;
-    }
+      .card {
+        grid-column: span 6;
+        background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 16px;
+        box-shadow: var(--shadow);
+        display: grid;
+        gap: 12px;
+        min-height: 150px;
+      }
+      @media (prefers-color-scheme: light) {
+        .card { background: linear-gradient(180deg, var(--panel), var(--panel2)); }
+      }
+      @media (max-width: 860px) {
+        .card { grid-column: span 12; }
+      }
 
-    .status {
-      font-size: 14px;
-      color: var(--muted);
-    }
+      .card-head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+      }
 
-    .about {
-      font-size: 16px;
-      color: var(--muted);
-      max-width: 40em;
-    }
+      .card h2 {
+        margin: 0;
+        font-size: 18px;
+        letter-spacing: -0.01em;
+      }
 
-    footer {
-      margin-top: 96px;
-      font-size: 14px;
-      color: var(--muted);
-    }
-  </style>
-</head>
+      .meta {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: flex-end;
+      }
 
-<body>
-  <main>
-    <header>
-      <div class="site-name">Finished Tools</div>
-      <h1>Finished tools for specific problems</h1>
-      <p class="subhead">
-        A small collection of opinionated tools built to solve narrow problems completely — and then stop.
-      </p>
-    </header>
+      .tag {
+        font-size: 12px;
+        padding: 6px 10px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        color: var(--muted);
+        background: rgba(255,255,255,0.03);
+        white-space: nowrap;
+      }
+      @media (prefers-color-scheme: light) {
+        .tag { background: rgba(16,18,35,0.02); }
+      }
 
-    <section>
-      <div class="tool">
-        <h2>
-          <a href="https://one-sentence-busines-f3c8.bolt.host/">
-            One-Sentence Business
-          </a>
-        </h2>
-        <p>
-          Clarify what you’re building by forcing it into a single sentence.
+      .tag.shipped { color: var(--good); border-color: rgba(158,255,194,0.25); }
+      .tag.wip { color: var(--warn); border-color: rgba(255,211,139,0.25); }
+
+      .desc {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.5;
+      }
+
+      .links {
+        margin-top: auto;
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 12px;
+        border-radius: 12px;
+        border: 1px solid var(--line);
+        background: rgba(255,255,255,0.03);
+        font-size: 13px;
+        color: var(--text);
+      }
+      @media (prefers-color-scheme: light) {
+        .btn { background: rgba(16,18,35,0.02); }
+      }
+      .btn.primary {
+        border-color: rgba(139,211,255,0.25);
+        background: rgba(139,211,255,0.10);
+      }
+      .btn:hover { transform: translateY(-1px); }
+
+      .about {
+        margin-top: 22px;
+        padding: 16px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: rgba(255,255,255,0.02);
+        color: var(--muted);
+        line-height: 1.6;
+      }
+      @media (prefers-color-scheme: light) {
+        .about { background: rgba(16,18,35,0.02); }
+      }
+      .about p { margin: 0 0 10px; }
+      .about p:last-child { margin-bottom: 0; }
+
+      footer {
+        margin-top: 26px;
+        padding-top: 18px;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        display: flex;
+        gap: 10px;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        font-size: 13px;
+      }
+
+      .smalllink { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+      .smalllink:hover { color: var(--text); }
+    </style>
+  </head>
+
+  <body>
+    <div class="wrap">
+      <header>
+        <div class="title">
+          <h1>Finished Tools</h1>
+          <span class="pill" id="countPill">0 tools</span>
+        </div>
+        <p class="sub">
+          A small collection of opinionated tools built to solve narrow problems completely — and then stop.
         </p>
-        <div class="status">Shipped →</div>
-      </div>
 
-      <div class="tool">
-        <h2>
-          <a href="https://decision-log-web-app-l2wa.bolt.host/">
-            Decision Log
-          </a>
-        </h2>
-        <p>
-          Record decisions and the reasoning behind them, before context disappears.
-        </p>
-        <div class="status">Shipped →</div>
-      </div>
-    </section>
+        <div class="bar">
+          <div class="search" role="search" aria-label="Search tools">
+            <span style="color: var(--muted); font-size: 13px;">Search</span>
+            <input id="q" type="text" placeholder="e.g. assumptions, decisions, sentence…" autocomplete="off" />
+          </div>
+          <span class="pill">GitHub Pages</span>
+        </div>
+      </header>
 
-    <section class="about">
-      <p>
-        This is not a startup portfolio.
-      </p>
-      <p>
-        These tools are built to be small, deliberate, and complete. Each one solves a specific problem, avoids unnecessary features, and stops when the problem is resolved.
-      </p>
-      <p>
-        The goal is not scale.<br />
-        The goal is judgment.
-      </p>
-    </section>
+      <main>
+        <section class="grid" id="grid">
+          <article class="card" data-title="Assumption Register" data-tags="assumptions testing evidence nextjs prisma postgres vercel">
+            <div class="card-head">
+              <h2>Assumption Register</h2>
+              <div class="meta">
+                <span class="tag shipped">Shipped</span>
+                <span class="tag">Next.js</span>
+                <span class="tag">Prisma</span>
+                <span class="tag">Postgres</span>
+              </div>
+            </div>
+            <p class="desc">
+              Capture product assumptions, attach evidence, and force clear decisions (validated / invalidated) with notes.
+            </p>
+            <div class="links">
+              <a class="btn primary" href="https://assumption-register.vercel.app/" target="_blank" rel="noopener">Live →</a>
+              <a class="btn" href="https://github.com/darrenpeake-glitch/assumption-register" target="_blank" rel="noopener">Source →</a>
+            </div>
+          </article>
 
-    <footer>
-      Built by darrenpeake-glitch.
-    </footer>
-  </main>
-</body>
+          <article class="card" data-title="One-Sentence Business" data-tags="sentence clarity positioning one-liner bolt">
+            <div class="card-head">
+              <h2>One-Sentence Business</h2>
+              <div class="meta">
+                <span class="tag shipped">Shipped</span>
+                <span class="tag">Web</span>
+              </div>
+            </div>
+            <p class="desc">
+              Clarify what you’re building by forcing it into a single sentence.
+            </p>
+            <div class="links">
+              <a class="btn primary" href="https://one-sentence-busines-f3c8.bolt.host/" target="_blank" rel="noopener">Live →</a>
+              <a class="btn" href="https://github.com/darrenpeake-glitch/finished-tools" target="_blank" rel="noopener">Source →</a>
+            </div>
+          </article>
+
+          <article class="card" data-title="Decision Log" data-tags="decisions reasoning notes history bolt">
+            <div class="card-head">
+              <h2>Decision Log</h2>
+              <div class="meta">
+                <span class="tag shipped">Shipped</span>
+                <span class="tag">Web</span>
+              </div>
+            </div>
+            <p class="desc">
+              Record decisions and the reasoning behind them, before context disappears.
+            </p>
+            <div class="links">
+              <a class="btn primary" href="https://decision-log-web-app-l2wa.bolt.host/" target="_blank" rel="noopener">Live →</a>
+              <a class="btn" href="https://github.com/darrenpeake-glitch/finished-tools" target="_blank" rel="noopener">Source →</a>
+            </div>
+          </article>
+        </section>
+
+        <section class="about">
+          <p><strong>This is not a startup portfolio.</strong></p>
+          <p>
+            These tools are built to be small, deliberate, and complete. Each one solves a specific problem,
+            avoids unnecessary features, and stops when the problem is resolved.
+          </p>
+          <p>
+            The goal is not scale.<br />
+            The goal is judgment.
+          </p>
+        </section>
+      </main>
+
+      <footer>
+        <span>Built by darrenpeake-glitch.</span>
+        <span>
+          <a class="smalllink" href="https://github.com/darrenpeake-glitch/finished-tools" target="_blank" rel="noopener">portfolio source</a>
+        </span>
+      </footer>
+    </div>
+
+    <script>
+      const q = document.getElementById("q");
+      const grid = document.getElementById("grid");
+      const cards = Array.from(grid.querySelectorAll(".card"));
+      const countPill = document.getElementById("countPill");
+
+      function setCount() {
+        const visible = cards.filter(c => c.style.display !== "none").length;
+        countPill.textContent = visible === 1 ? "1 tool" : `${visible} tools`;
+      }
+
+      function match(card, query) {
+        if (!query) return true;
+        const t = (card.dataset.title || "").toLowerCase();
+        const tags = (card.dataset.tags || "").toLowerCase();
+        return t.includes(query) || tags.includes(query);
+      }
+
+      q.addEventListener("input", () => {
+        const query = q.value.trim().toLowerCase();
+        cards.forEach(card => {
+          card.style.display = match(card, query) ? "" : "none";
+        });
+        setCount();
+      });
+
+      setCount();
+    </script>
+  </body>
 </html>
+
